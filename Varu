@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💝</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #ff4757;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255,255,255,0.85);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    z-index: 10;
+}
+
+button {
+    background: #ff6b6b;
+    border: none;
+    color: white;
+    padding: 12px 22px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff8787;
+}
+
+.emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: float 15s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="app">
+    <h2 id="question"></h2>
+    <div id="buttons"></div>
+</div>
+
+<script>
+// ================= CONFIG =================
+const config = {
+    valentineName: "Varu",
+
+    questions: {
+        first: {
+            text: "Do you like me?",
+            yesBtn: "Yes",
+            noBtn: "No",
+            secretAnswer: "I don't like you, I love you! ❤️"
+        },
+        second: {
+            text: "How much do you love me?",
+            nextBtn: "Next ❤️"
+        },
+        third: {
+            text: "Will you be my Valentine...?",
+            yesBtn: "Yes!",
+            noBtn: "No"
+        }
+    },
+
+    loveMessages: {
+        extreme: "WOOOOW You love me that much?? 🥰🚀💝",
+        high: "To infinity and beyond! 🚀💝",
+        normal: "And beyond! 🥰"
+    },
+
+    celebration: {
+        title: "Yay! I'm the luckiest person...",
+        message: "Now come get your gift...",
+        emojis: "🎁💖🤗💝💋❤️💕"
+    },
+
+    floatingEmojis: ['❤️','💖','💝','💗','💓','🧸','🐻']
+};
+
+// ================= FLOATING EMOJIS =================
+for (let i = 0; i < 30; i++) {
+    let e = document.createElement("div");
+    e.className = "emoji";
+    e.innerText = config.floatingEmojis[Math.floor(Math.random()*config.floatingEmojis.length)];
+    e.style.left = Math.random()*100 + "vw";
+    e.style.animationDuration = (10 + Math.random()*10) + "s";
+    document.body.appendChild(e);
+}
+
+// ================= APP LOGIC =================
+let step = 1;
+const questionEl = document.getElementById("question");
+const buttonsEl = document.getElementById("buttons");
+
+start();
+
+function start() {
+    questionEl.innerText = `Hey ${config.valentineName} 💕\n${config.questions.first.text}`;
+    buttonsEl.innerHTML = `
+        <button onclick="firstYes()">${config.questions.first.yesBtn}</button>
+        <button onclick="firstNo()">${config.questions.first.noBtn}</button>
+    `;
+}
+
+function firstYes() {
+    let percent = Math.floor(Math.random() * 9000) + 1000;
+    let message = percent > 5000 ? config.loveMessages.extreme :
+                  percent > 1000 ? config.loveMessages.high :
+                  config.loveMessages.normal;
+
+    questionEl.innerHTML = `
+        ${config.questions.second.text}<br><br>
+        <strong>${percent}%</strong><br>
+        ${message}
+    `;
+
+    buttonsEl.innerHTML = `
+        <button onclick="secondNext()">${config.questions.second.nextBtn}</button>
+    `;
+    step = 2;
+}
+
+function firstNo() {
+    alert(config.questions.first.secretAnswer);
+}
+
+function secondNext() {
+    questionEl.innerText = config.questions.third.text;
+    buttonsEl.innerHTML = `
+        <button onclick="finalYes()">${config.questions.third.yesBtn}</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    `;
+    step = 3;
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.position = "absolute";
+    btn.style.left = Math.random()*80 + "%";
+    btn.style.top = Math.random()*80 + "%";
+}
+
+function finalYes() {
+    document.getElementById("app").innerHTML = `
+        <h1>${config.celebration.title}</h1>
+        <p>${config.celebration.message}</p>
+        <h2>${config.celebration.emojis}</h2>
+    `;
+}
+</script>
+
+</body>
+</html>
